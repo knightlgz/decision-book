@@ -36,6 +36,7 @@ FURTHER_READING = {
     "42": [("year-end-receivables", "年底了，你還有筆貨款收不回來嗎？", "年底了，你还有笔货款收不回来吗？")],
     "40": [("year-end-receivables", "年底了，你還有筆貨款收不回來嗎？", "年底了，你还有笔货款收不回来吗？")],
     "6": [("year-end-receivables", "年底了，你還有筆貨款收不回來嗎？", "年底了，你还有笔货款收不回来吗？")],
+    "64": [("huang-renxun-reinstated-11-days", "《易經》未濟：11天，先趕後請的董事會", "《易经》未济：11天，先赶后请的董事会")],
 }
 
 def parse_original():
