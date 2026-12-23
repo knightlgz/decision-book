@@ -807,6 +807,9 @@ def index_html(hexagrams, lang="tc"):
 <meta name="description" content="{desc}">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="{url}">
+<link rel="alternate" hreflang="{html_lang}" href="{url}">
+<link rel="alternate" hreflang="{'zh-Hans' if is_tc else 'zh-Hant'}" href="{BASE_URL}{switch_href}">
+<link rel="alternate" hreflang="x-default" href="{url if is_tc else BASE_URL + switch_href}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">

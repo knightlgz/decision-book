@@ -39,7 +39,9 @@ def check_page(rel: Path):
     if canonical != url:
         errors.append(f"canonical 应为 {url}，实际 {canonical or '缺失'}")
     links = dict(re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"', html))
-    if links:
+    if not links:
+        errors.append("hreflang 三向链接缺失")
+    else:
         is_cn = "/cn/" in url
         expected = {
             "zh-Hans": url if is_cn else swap_lang(url),
@@ -49,6 +51,9 @@ def check_page(rel: Path):
         for k, v in expected.items():
             if links.get(k) != v:
                 errors.append(f"hreflang {k} 应为 {v}，实际 {links.get(k) or '缺失'}")
+    m = re.search(r'<meta property="og:url" content="([^"]+)"', html)
+    if m and canonical and m.group(1) != canonical:
+        errors.append(f"og:url 应为 {canonical}，实际 {m.group(1)}")
     m = re.search(r'"mainEntityOfPage":\s*"([^"]+)"', html)
     if m and canonical and m.group(1) != canonical:
         errors.append(f"JSON-LD mainEntityOfPage 应为 {canonical}，实际 {m.group(1)}")
